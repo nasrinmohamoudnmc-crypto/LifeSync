@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2e004f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LifeSync">
+  <meta name="description" content="LifeSync helps you build routines, make progress, and feel more in sync every day.">
+  <title>LifeSync — Small steps, every day</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button class="icon-button menu-button" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false" data-action="open-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <a class="brand-lockup" href="./" aria-label="LifeSync home">
+          <span class="brand-icon" aria-hidden="true"><span class="brand-ring"><span class="brand-core">
+            <svg viewBox="0 0 48 48"><path d="m12 24 8 8 17-18"/></svg>
+          </span></span></span>
+          <span class="brand-copy"><strong>LifeSync</strong><small>Small steps, every day</small></span>
+        </a>
+      </div>
+      <div class="period-controls" aria-label="Progress period">
+        <div class="year-stepper" aria-label="Year">
+          <button type="button" data-action="year-step" data-step="-1" aria-label="Previous year">−</button>
+          <output id="progress-year" aria-live="polite"></output>
+          <button type="button" data-action="year-step" data-step="1" aria-label="Next year">+</button>
+        </div>
+        <select id="progress-month" aria-label="Month"></select>
+      </div>
+      <button class="icon-button install-button hidden" type="button" aria-label="Install LifeSync" data-action="install">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg>
+      </button>
+    </header>
+    <main id="main-content">
+      <h1 class="visually-hidden">LifeSync</h1>
+      <section class="date-panel" aria-label="Calendar">
+        <div class="date-heading">
+          <button class="date-display" type="button" data-action="toggle-calendar" aria-label="Choose a date">
+            <span id="today-date"></span><span id="hijri-date" class="hijri-date"></span>
+          </button>
+          <label class="date-toggle"><input id="hijri-toggle" type="checkbox"><span class="switch" aria-hidden="true"></span><span>Show Hijri</span></label>
+        </div>
+        <div id="calendar-picker" class="calendar-picker hidden">
+          <label for="date-picker">View another day</label><input id="date-picker" type="date">
+          <button class="text-button" type="button" data-action="today">Back to today</button>
+        </div>
+        <div class="week-heading">
+          <h2>This week</h2>
+          <label class="select-label" for="week-start">Starts
+            <select id="week-start" aria-label="First day of week"><option value="0">Sunday</option><option value="1">Monday</option><option value="6">Saturday</option></select>
+          </label>
+        </div>
+        <div class="week-strip" id="week-strip" aria-label="Days of the week"></div>
+      </section>
+      <section class="dashboard-view" id="dashboard-view" aria-live="polite"></section>
+    </main>
+  </div>
+  <div class="scrim hidden" data-action="close-menu"></div>
+  <aside class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-label="Main navigation" aria-hidden="true" inert>
+    <div class="sidebar-head"><div class="sidebar-brand"><span class="mini-mark">✓</span><span>LifeSync</span></div>
+      <button class="icon-button close-menu" type="button" aria-label="Close navigation" data-action="close-menu">×</button></div>
+    <p class="sidebar-caption">YOUR SPACE</p>
+    <nav id="navigation">
+      <button class="nav-item active" type="button" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+      <button class="nav-item" type="button" data-view="routines"><span class="nav-icon">↻</span>Daily Routine</button>
+      <button class="nav-item" type="button" data-view="tasks"><span class="nav-icon">✓</span>Tasks</button>
+      <button class="nav-item" type="button" data-view="shortGoals"><span class="nav-icon">◷</span>Short-Term Goals</button>
+      <button class="nav-item" type="button" data-view="longGoals"><span class="nav-icon">◎</span>Long-Term Goals</button>
+      <button class="nav-item" type="button" data-view="budget"><span class="nav-icon">＄</span>Budgeting</button>
+      <button class="nav-item" type="button" data-view="mood"><span class="nav-icon">☻</span>How You Feel Today</button>
+      <button class="nav-item" type="button" data-view="theme"><span class="nav-icon">◐</span>Theme Color</button>
+      <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+    </nav>
+    <div class="sidebar-foot">Your data stays on this device.</div>
+  </aside>
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="summary-modal" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+      <button class="icon-button modal-close" type="button" aria-label="Close summary" data-action="close-modal">×</button>
+      <div id="summary-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
